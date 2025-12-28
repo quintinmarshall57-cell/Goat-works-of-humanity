@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GOAT WORK OF HUMANITY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#fff;color:#111}
+header{text-align:center;padding:25px;border-bottom:1px solid #eee}
+.container{max-width:1100px;margin:40px auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:25px}
+.product{border:1px solid #eee;padding:15px;text-align:center;position:relative}
+.product img{width:100%;height:300px;object-fit:cover}
+.price{font-weight:bold}
+.btn{margin-top:10px;padding:10px 20px;border:1px solid #111;background:none;cursor:pointer}
+.btn:hover{background:#111;color:#fff}
+.badge{position:absolute;top:10px;left:10px;background:#111;color:#fff;font-size:11px;padding:4px 6px}
+footer{text-align:center;padding:30px;border-top:1px solid #eee;font-size:11px;color:#555}
+.admin-link{font-size:10px;cursor:pointer;color:#bbb}
+
+/* MODALS */
+#adminPanel,#orderForm,#thanks{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7)}
+.box{background:#fff;max-width:420px;margin:60px auto;padding:20px}
+.close{text-align:right;font-size:12px;cursor:pointer;color:#999}
+input,select{width:100%;padding:10px;margin-bottom:10px}
+.small{font-size:12px;color:#555}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>GOAT WORK OF HUMANITY</h1>
+<p>Built different. Worn with purpose.</p>
+<a href="https://instagram.com/ballin4real_" target="_blank">@ballin4real_</a>
+</header>
+
+<div class="container">
+<div class="grid" id="grid"></div>
+</div>
+
+<footer>
+© 2025 GOAT WORK OF HUMANITY · <a href="https://instagram.com/ballin4real_" target="_blank">@ballin4real_</a><br>
+<span class="admin-link" onclick="openAdmin()">admin</span>
+</footer>
+
+<!-- ADMIN -->
+<div id="adminPanel">
+<div class="box">
+<div class="close" onclick="closeAdmin()">✕</div>
+<h3>ADMIN</h3>
+<input id="n" placeholder="Product name">
+<input id="p" placeholder="Price">
+<input id="i" placeholder="Image filename">
+<select id="s">
+<option value="false">Available</option>
+<option value="true">Sold Out</option>
+</select>
+<button class="btn" onclick="add()">Add Product</button>
+<p class="small">Saves automatically on this device.</p>
+</div>
+</div>
+
+<!-- ORDER -->
+<div id="orderForm">
+<div class="box">
+<div class="close" onclick="closeOrder()">✕</div>
+<form action="https://formsubmit.co/marshallquintin26@gmail.com" method="POST">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" id="prod" name="Product">
+<input type="hidden" id="price" name="Price">
+<input type="text" name="Name" placeholder="Full Name" required>
+<input type="text" name="Address" placeholder="Shipping Address" required>
+<select name="Size" required>
+<option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option>
+</select>
+<button class="btn" type="submit" onclick="thanks()">Pay with Cash App</button>
+<input type="hidden" id="next" name="_next">
+</form>
+</div>
+</div>
+
+<!-- THANK YOU -->
+<div id="thanks">
+<div class="box">
+<h2>Thank You</h2>
+<p>Your order was submitted.<br>Please complete payment on Cash App.</p>
+<button class="btn" onclick="closeThanks()">Close</button>
+</div>
+</div>
+
+<script>
+let products=JSON.parse(localStorage.getItem('products'))||[
+{name:'Signature Logo Tee',price:45,img:'shirt.jpg',sold:false},
+{name:'Core Hoodie',price:85,img:'hoodie.jpg',sold:true},
+{name:'Essential Sweatpants',price:70,img:'pants.jpg',sold:false},
+{name:'Embroidered Cap',price:35,img:'cap.jpg',sold:false}
+];
+
+function save(){localStorage.setItem('products',JSON.stringify(products))}
+
+function render(){
+grid.innerHTML='';
+products.forEach((x,i)=>{
+const d=document.createElement('div');
+d.className='product';
+d.innerHTML=`${x.sold?'<div class="badge">SOLD OUT</div>':''}
+<img src="images/${x.img}">
+<h3>${x.name}</h3>
+<div class="price">$${x.price}</div>
+<button class="btn" ${x.sold?'disabled':''} onclick="buy('${x.name}',${x.price})">BUY</button>`;
+grid.appendChild(d);
+});
+}
+render();
+
+function buy(n,p){
+prod.value=n;price.value='$'+p;
+next.value='https://cash.app/$givememoneyeveryday';
+orderForm.style.display='block';
+}
+
+function add(){
+products.push({name:n.value,price:p.value,img:i.value,sold:s.value==='true'});
+save();render();
+n.value=p.value=i.value='';
+}
+
+function openAdmin(){adminPanel.style.display='block'}
+function closeAdmin(){adminPanel.style.display='none'}
+function closeOrder(){orderForm.style.display='none'}
+function thanks(){orderForm.style.display='none';document.getElementById('thanks').style.display='block'}
+function closeThanks(){document.getElementById('thanks').style.display='none'}
+</script>
+
+</body>
+</html>
